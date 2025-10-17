@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Husky (哈士奇) — Presale</title>
+  <meta name="description" content="Husky (哈士奇) presale — 1 BNB = 1,000,000 token. Send BNB to 0x10612eb7..." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#4fd1c5;
+      --muted:#9aa7b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071026 0%, #071a2b 60%);
+      color:#e6f0f2;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+    .logo{
+      width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#2b6cb0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#03121a;
+      box-shadow:0 6px 18px rgba(79,209,197,0.12);
+    }
+    h1{margin:0;font-size:26px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(4,8,15,0.6)}
+    .small{font-size:13px;color:var(--muted)}
+    .info-row{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .big-num{font-weight:700;font-size:20px}
+    .address{font-family:monospace;background:var(--glass);padding:8px;border-radius:8px;display:flex;gap:8px;align-items:center}
+    .btn{background:var(--accent);border:none;color:#03121a;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    input[type=number], input[type=text]{width:100%;padding:10px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:inherit}
+    .gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .gallery img{width:calc(33.333% - 8px);border-radius:10px;height:120px;object-fit:cover}
+    .progress{height:12px;border-radius:999px;background:rgba(255,255,255,0.06);overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#2b6cb0)}
+    footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+    .qr{width:120px;height:120px;border-radius:8px;overflow:hidden;background:white;padding:6px}
+    .row{display:flex;gap:12px;align-items:center}
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr; }
+      .gallery img{width:48%}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">HUSKY</div>
+      <div>
+        <h1>Husky <span style="font-weight:400;font-size:16px">（哈士奇）Presale</span></h1>
+        <p class="lead">Total supply: <strong>100,000,000</strong> • Price: <strong>1 BNB = 1,000,000 token</strong></p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- left -->
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div class="small">Token</div>
+              <div class="big-num">Husky (哈士奇)</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Price</div>
+              <div class="big-num">1 BNB = 1,000,000</div>
+            </div>
+          </div>
+
+          <div class="small">Receive (BNB) → Tokens</div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="bnbAmount" type="number" min="0" step="0.0001" placeholder="Amount of BNB to send" />
+            <button class="btn" id="calcBtn">计算</button>
+          </div>
+          <div style="margin-top:8px" class="small">You will receive: <strong id="tokensOut">0</strong> tokens</div>
+
+          <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)"/>
+
+          <div class="small">Send BNB to</div>
+          <div style="margin-top:8px" class="address" id="addrBox">
+            <div id="walletAddr">0x10612eb7eb93ee3ba4cae809f70cd68e15cdb4cd</div>
+            <button class="btn secondary" id="copyAddr" title="复制地址">复制</button>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+            <div style="flex:1">
+              <button class="btn" id="payBtn">用 MetaMask 付 BNB</button>
+              <div style="margin-top:8px;" class="small">或扫描 QR / 手动在钱包中转账</div>
+            </div>
+            <div style="text-align:center">
+              <div class="qr" id="qrWrap">
+                <img id="qrImg" src="" alt="QR" style="width:100%;height:100%;object-fit:contain"/>
+              </div>
+            </div>
+          </div>
+
+          <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)"/>
+
+          <div class="small">Progress</div>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <div style="flex:1">
+              <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px">
+                <div id="soldText">Sold: 0</div>
+                <div id="leftText">Left: 100,000,000</div>
+              </div>
+            </div>
+            <div style="width:120px">
+              <input id="manualSold" type="number" placeholder="已售出 tokens" />
+              <button id="setSold" class="btn secondary" style="margin-top:6px">设置</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px 0">About this presale</h3>
+          <p class="small" style="line-height:1.6">
+            该页面仅用于展示和接受 BNB（直接转账到上方地址）。代币合约地址将在你手动分发时提供或不提供（按你说的“无需合约地址”）。
+            请在转账前确认收款地址和网络（例如 BSC Mainnet）。
+          </p>
+          <p class="small" style="color:var(--muted)"><strong>免责声明：</strong> 非投资建议。上线募资前请确保法律合规、KYC/AML 等要求。</p>
+        </div>
+      </div>
+
+      <!-- right -->
+      <div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <div class="small">收款钱包</div>
+              <div style="font-family:monospace;margin-top:6px">0x10612eb7eb93ee3ba4cae809f70cd68e15cdb4cd</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Network</div>
+              <div style="margin-top:6px">BNB Chain (建议)</div>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)"/>
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="flex:1">
+              <div class="small">生成收款 QR（切换 amount 自动更新）</div>
+              <input id="qrAmount" type="number" placeholder="BNB 数量(可选)" style="margin-top:8px" />
+            </div>
+            <div>
+              <button id="genQr" class="btn">生成 QR</button>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)"/>
+
+          <div>
+            <div class="small">随机哈士奇图片</div>
+            <div class="gallery" id="gallery">
+              <!-- images generated by JS -->
+            </div>
+            <div style="margin-top:8px">
+              <button id="reloadImgs" class="btn secondary">随机换几张</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;text-align:center">
+          <div class="small">Quick links</div>
+          <div style="margin-top:8px;display:flex;gap:8px;justify-content:center">
+            <a class="btn secondary" href="#" id="manualLink">手动分发名单上传（占位）</a>
+            <a class="btn secondary" href="#" id="termsLink">白皮书 / 规则（占位）</a>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--muted)">页面仅为静态 presale 接收页示例</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © Husky Presale — Make sure your wallet is on the correct network before sending funds.
+    </footer>
+  </div>
+
+  <!-- ethers.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+
+  <script>
+    // Config
+    const RECEIVER = "0x10612eb7eb93ee3ba4cae809f70cd68e15cdb4cd";
+    const TOKENS_TOTAL = 100_000_000;
+    const TOKENS_PER_BNB = 1_000_000; // 1 BNB = 1,000,000 tokens
+
+    // Elements
+    const bnbInput = document.getElementById('bnbAmount');
+    const tokensOut = document.getElementById('tokensOut');
+    const calcBtn = document.getElementById('calcBtn');
+    const copyAddr = document.getElementById('copyAddr');
+    const walletAddr = document.getElementById('walletAddr');
+    const payBtn = document.getElementById('payBtn');
+    const qrImg = document.getElementById('qrImg');
+    const genQr = document.getElementById('genQr');
+    const qrAmount = document.getElementById('qrAmount');
+    const gallery = document.getElementById('gallery');
+    const reloadImgs = document.getElementById('reloadImgs');
+    const progressBar = document.getElementById('progressBar');
+    const soldText = document.getElementById('soldText');
+    const leftText = document.getElementById('leftText');
+    const manualSold = document.getElementById('manualSold');
+    const setSold = document.getElementById('setSold');
+
+    // Local simulated state (you can change)
+    let sold = Number(localStorage.getItem('husky_sold') || 0);
+
+    function refreshProgress(){
+      const pct = Math.max(0, Math.min(100, (sold / TOKENS_TOTAL) * 100));
+      progressBar.style.width = pct + '%';
+      soldText.textContent = 'Sold: ' + formatNumber(sold);
+      leftText.textContent = 'Left: ' + formatNumber(TOKENS_TOTAL - sold);
+    }
+    refreshProgress();
+
+    function formatNumber(n){ return n.toLocaleString(); }
+
+    calcBtn.addEventListener('click', ()=>{
+      const b = Number(bnbInput.value || 0);
+      const tokens = Math.floor(b * TOKENS_PER_BNB);
+      tokensOut.textContent = tokens.toLocaleString();
+    });
+
+    copyAddr.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(RECEIVER);
+        copyAddr.textContent = '已复制';
+        setTimeout(()=> copyAddr.textContent = '复制',1200);
+      }catch(e){
+        alert('复制失败，请手动复制地址');
+      }
+    });
+
+    // Generate QR (use BSC URI scheme: bsc:<address>?amount=<value>)
+    function makePaymentURI(address, amountBNB){
+      // Use generic ethereum style URI (works in many wallets): ethereum:0x...@chainId?value=...
+      // Simpler: use a payment link that many wallets accept: bnb:<address>?amount=1
+      if(!amountBNB) return 'https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=bnb:' + address;
+      return 'https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=bnb:' + address + '?amount=' + amountBNB;
+    }
+
+    function updateQr(amount){
+      qrImg.src = makePaymentURI(RECEIVER, amount);
+    }
+
+    genQr.addEventListener('click', ()=>{
+      const amt = qrAmount.value;
+      updateQr(amt);
+    });
+
+    // gallery images random from Unsplash source (random husky pics)
+    function loadRandomHuskies(n=6){
+      gallery.innerHTML = '';
+      for(let i=0;i<n;i++){
+        const img = document.createElement('img');
+        // Unsplash "random by query" endpoint - returns a random image for query
+        // adding timestamp to avoid caching
+        img.src = 'https://source.unsplash.com/800x600/?husky&' + Date.now() + i;
+        img.alt = 'husky';
+        gallery.appendChild(img);
+      }
+    }
+    loadRandomHuskies();
+
+    reloadImgs.addEventListener('click', ()=> loadRandomHuskies());
+
+    // MetaMask / ethers send BNB
+    payBtn.addEventListener('click', async ()=>{
+      const amt = Number(bnbInput.value);
+      if(!amt || amt <= 0){
+        alert('请输入要发送的 BNB 数量');
+        return;
+      }
+      if(!window.ethereum){
+        alert('未检测到 Web3 钱包（如 MetaMask）。请安装或使用支持钱包的浏览器。');
+        return;
+      }
+      try{
+        await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const signer = await provider.getSigner();
+        // build transaction
+        const tx = {
+          to: RECEIVER,
+          value: ethers.parseEther(String(amt)).toString()
+        };
+        // send
+        const res = await signer.sendTransaction(tx);
+        // res is transaction response
+        alert('交易已发送，请在钱包中确认。交易哈希: ' + res.hash);
+        // optionally update sold simulated amount
+        const tokens = Math.floor(amt * TOKENS_PER_BNB);
+        sold = Math.min(TOKENS_TOTAL, sold + tokens);
+        localStorage.setItem('husky_sold', sold);
+        refreshProgress();
+      }catch(err){
+        console.error(err);
+        alert('交易失败或被拒绝：' + (err && err.message ? err.message : err));
+      }
+    });
+
+    // QR initially
+    updateQr();
+
+    // manual sold set (for demo)
+    setSold.addEventListener('click', ()=>{
+      const v = Number(manualSold.value || 0);
+      if(isNaN(v) || v < 0) return alert('请输入有效数字');
+      sold = Math.min(TOKENS_TOTAL, Math.floor(v));
+      localStorage.setItem('husky_sold', sold);
+      refreshProgress();
+    });
+
+    // helper to format address in UI (short)
+    walletAddr.textContent = RECEIVER;
+
+    // set initial example tokensOut when user types
+    bnbInput.addEventListener('input', ()=>{
+      const b = Number(bnbInput.value || 0);
+      const tokens = Math.floor(b * TOKENS_PER_BNB);
+      tokensOut.textContent = tokens.toLocaleString();
+    });
+
+    // On load: if localStorage has sold value, show
+    window.addEventListener('load', refreshProgress);
+
+  </script>
+</body>
+</html>
